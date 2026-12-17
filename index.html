@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080f" />
+  <title>JY'26 Wrapped | AJCE</title>
+  <link rel="icon" type="image/png" href="./images/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="./images/favicon.png" />
+  <link rel="apple-touch-icon" href="./images/favicon.png" />
+  <meta
+    name="description"
+    content="365 Days of Grace & Growth — A look back at the moments of stillness, service, and connection that shaped Jesus Youth AJCE in 2026."
+  />
+
+  <!-- Google Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (refined UI sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <noscript>
+    <style>
+      .headline-line,
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .progress-segment.is-active .progress-fill {
+        transform: scaleX(1) !important;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <!-- Living Atmospheric Backdrop -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="aurora aurora-gold"></div>
+    <div class="aurora aurora-ember"></div>
+    <div class="aurora aurora-crimson"></div>
+    <div class="sanctuary-halo"></div>
+    <canvas id="light-particles" class="particles-canvas"></canvas>
+    <div class="grain-overlay"></div>
+    <div class="vignette-overlay"></div>
+  </div>
+
+  <!-- Wrapped Story Chrome -->
+  <header class="story-chrome" aria-label="Story navigation">
+    <div class="progress-track" role="tablist" aria-label="Reflection chapters">
+      <button
+        class="progress-segment is-active"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-label="Slide 1: Cover"
+        data-slide-target="0"
+      >
+        <span class="progress-fill"></span>
+      </button>
+      <button
+        class="progress-segment"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-label="Slide 2: The Journey Begins"
+        data-slide-target="1"
+      >
+        <span class="progress-fill"></span>
+      </button>
+      <button
+        class="progress-segment"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-label="Slide 3: Farewell to Seniors"
+        data-slide-target="2"
+      >
+        <span class="progress-fill"></span>
+      </button>
+      <button
+        class="progress-segment"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-label="Slide 4: Hearth '26"
+        data-slide-target="3"
+      >
+        <span class="progress-fill"></span>
+      </button>
+      <button
+        class="progress-segment"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-label="Slide 5: Holy Dukhrana of St. Thomas"
+        data-slide-target="4"
+      >
+        <span class="progress-fill"></span>
+      </button>
+      <button
+        class="progress-segment"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-label="Slide 6: Dawnfire '26"
+        data-slide-target="5"
+      >
+        <span class="progress-fill"></span>
+      </button>
+      <button
+        class="progress-segment"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-label="Slide 7: Bharananganam Pilgrimage"
+        data-slide-target="6"
+      >
+        <span class="progress-fill"></span>
+      </button>
+    </div>
+
+    <div class="chrome-bar">
+      <span class="chrome-year" aria-hidden="true">JY AJCE · ’26</span>
+      <button
+        id="sound-pill"
+        class="sound-pill"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle ambient music"
+      >
+        <span class="sound-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="sound-pill-label">Sound Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Story Deck -->
+  <main class="story-deck" id="story-deck">
+    <!-- SLIDE 1: Cover / Opening Reflection -->
+    <section
+      class="slide slide-cover is-active"
+      id="slide-0"
+      data-slide="0"
+      aria-label="2026 in Reflection — Opening"
+    >
+      <div class="slide-inner">
+        <!-- Subtle top emblem / liturgical light mark -->
+        <div class="cover-header reveal-item" style="--delay: 120ms">
+          <span class="emblem-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.5V21.5M5.5 9H18.5"
+                stroke="currentColor"
+                stroke-width="1.25"
+                stroke-linecap="round"
+              />
+              <circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+            </svg>
+          </span>
+          <p class="micro-tag">
+            <span class="micro-org">Jesus Youth AJCE</span>
+            <span class="micro-dot" aria-hidden="true">&bull;</span>
+            <span class="micro-year">2026 IN REFLECTION</span>
+          </p>
+        </div>
+
+        <!-- Centerpiece Editorial Typography -->
+        <div class="cover-hero">
+          <h1 class="main-headline">
+            <span class="headline-mask">
+              <span class="headline-line line-1">365 DAYS OF</span>
+            </span>
+            <span class="headline-mask">
+              <span class="headline-line line-2">
+                GRACE <em class="headline-amp">&amp;</em> GROWTH<span class="headline-period">.</span>
+              </span>
+            </span>
+          </h1>
+
+          <div class="ornament-divider reveal-item" style="--delay: 640ms" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-star">✦</span>
+            <span class="divider-line"></span>
+          </div>
+
+          <p class="sub-headline reveal-item" style="--delay: 760ms">
+            A look back at the moments of stillness, service, and connection that shaped our year together.
+          </p>
+        </div>
+
+        <!-- Primary Action & Bottom Audio Cue -->
+        <div class="cover-footer">
+          <div class="cta-wrap reveal-item" style="--delay: 960ms">
+            <button id="begin-btn" class="cta-button" type="button">
+              <span class="cta-glow" aria-hidden="true"></span>
+              <span class="cta-label">Begin the Journey</span>
+              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <button
+            id="audio-cue"
+            class="audio-cue reveal-item"
+            style="--delay: 1140ms"
+            type="button"
+            aria-pressed="false"
+          >
+            <span class="audio-cue-icon" aria-hidden="true">🎧</span>
+            <span class="audio-cue-wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span class="audio-cue-text">Turn on sound for ambient music</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Journey Intro -->
+    <section
+      class="slide slide-next"
+      id="slide-1"
+      data-slide="1"
+      aria-label="The Journey Begins Here"
+      aria-hidden="true"
+    >
+      <div class="slide-inner next-inner">
+        <p class="micro-tag reveal-item" style="--delay: 80ms">
+          <span class="micro-org">Chapters</span>
+          <span class="micro-dot" aria-hidden="true">&bull;</span>
+          <span class="micro-year">READY TO UNFOLD</span>
+        </p>
+
+        <h2 class="next-headline reveal-item" style="--delay: 200ms">
+          The journey<br />begins <em>here.</em>
+        </h2>
+
+        <p class="sub-headline reveal-item" style="--delay: 320ms">
+          Next Slide will unfold — photos, highlights, prayer moments, and fellowship milestones from 2026.
+        </p>
+
+        <div class="next-actions reveal-item" style="--delay: 440ms">
+          <button class="cta-button" type="button" data-nav="next">
+            <span class="cta-glow" aria-hidden="true"></span>
+            <span class="cta-label">Continue</span>
+            <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+
+          <button class="ghost-button" type="button" data-nav="prev">
+            <span aria-hidden="true">&larr;</span>
+            <span>Back to Cover</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Event 01 — Farewell to Seniors -->
+    <section
+      class="slide slide-spotlight slide-spotlight--farewell"
+      id="slide-2"
+      data-slide="2"
+      aria-label="Farewell to Seniors — March 2026"
+      aria-hidden="true"
+    >
+      <div class="slide-scroll">
+        <div class="spotlight-shell">
+          <div class="spotlight-grid">
+            <!-- Left: Editorial Story -->
+            <div class="spotlight-copy">
+              <div class="spotlight-meta reveal-item" style="--delay: 80ms">
+                <span class="event-pill event-pill--green">March 2026 · Class of 2026</span>
+              </div>
+
+              <h2 class="spotlight-headline reveal-item" style="--delay: 180ms">
+                Farewell to<br /><em>Seniors.</em>
+              </h2>
+
+              <p class="spotlight-description reveal-item" style="--delay: 300ms">
+                With grateful hearts and lifted prayers, we blessed our 2026 passouts as they stepped beyond campus gates — carrying the flame of faith, humility, and fellowship they kindled at AJCE into every calling ahead.
+              </p>
+
+              <blockquote class="event-blessing reveal-item" style="--delay: 410ms">
+                “The Lord bless you and keep you; the Lord make His face shine upon you.”
+                <span>Numbers 6:24–25</span>
+              </blockquote>
+            </div>
+
+            <!-- Right: Dramatic Photo Stage -->
+            <div class="spotlight-media reveal-item" style="--delay: 240ms">
+              <div class="media-halo media-halo--green" aria-hidden="true"></div>
+              <button
+                class="spotlight-photo photo-frame photo-frame--single"
+                type="button"
+                data-lightbox-src="images/farewell.jpg"
+                data-lightbox-caption="Farewell to Seniors — Sent forth in grace and gratitude"
+                aria-label="View Farewell to Seniors photo in full screen"
+              >
+                <img
+                  src="images/farewell.jpg"
+                  alt="Jesus Youth AJCE members gathered with golden JY FAREWELL balloons celebrating the 2026 graduating seniors"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="photo-zoom-hint" aria-hidden="true">Tap to expand ↗</span>
+              </button>
+            </div>
+          </div>
+
+          <footer class="spotlight-footer reveal-item" style="--delay: 500ms">
+            <button class="ghost-button" type="button" data-nav="prev">
+              <span aria-hidden="true">&larr;</span>
+              <span>Previous</span>
+            </button>
+            <button class="cta-button cta-button--compact" type="button" data-nav="next">
+              <span class="cta-glow" aria-hidden="true"></span>
+              <span class="cta-label">Hearth ’26</span>
+              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Event 02 — Hearth '26 -->
+    <section
+      class="slide slide-spotlight slide-spotlight--hearth"
+      id="slide-3"
+      data-slide="3"
+      aria-label="Hearth 2026 — Alumni Family Reunion"
+      aria-hidden="true"
+    >
+      <div class="slide-scroll">
+        <div class="spotlight-shell">
+          <div class="spotlight-grid spotlight-grid--reverse">
+            <!-- Story Column -->
+            <div class="spotlight-copy">
+              <div class="spotlight-meta reveal-item" style="--delay: 80ms">
+                <span class="event-pill event-pill--magenta">March 2026 · Alumni Reunion</span>
+              </div>
+
+              <h2 class="spotlight-headline spotlight-headline--magenta reveal-item" style="--delay: 180ms">
+                Hearth <em>’26.</em>
+              </h2>
+
+              <p class="spotlight-description reveal-item" style="--delay: 300ms">
+                Where generations returned home. Hearth ’26 united the college seniors and alumni who helped build Jesus Youth AJCE’s journey from its roots to today — rekindling lifelong bonds, sharing testimonies, and celebrating one enduring family.
+              </p>
+
+              <p class="spotlight-caption-chip reveal-item" style="--delay: 400ms">
+                <span class="chip-dot" aria-hidden="true"></span>
+                <span>3 Captured Moments · Tap any photo to switch or expand</span>
+              </p>
+
+              <blockquote class="event-blessing reveal-item" style="--delay: 410ms">
+                “And let us consider how to provoke one another to love and good deeds, not neglecting to meet together, as is the habit of some, but encouraging one another, and all the more as you see the Day approaching.”
+                <span>Hebrews 10:24–25</span>
+              </blockquote>
+            </div>
+
+            <!-- Interactive 3-Photo Stage -->
+            <div class="spotlight-media reveal-item" style="--delay: 240ms" data-gallery="hearth">
+              <div class="media-halo media-halo--magenta" aria-hidden="true"></div>
+
+              <button
+                class="spotlight-photo photo-frame photo-frame--stage"
+                type="button"
+                data-gallery-stage
+                data-lightbox-src="images/hearth1.jpg"
+                data-lightbox-caption="Hearth ’26 — Generations of Jesus Youth AJCE reunited together"
+                aria-label="View active Hearth 2026 photo in full screen"
+              >
+                <img
+                  src="images/hearth1.jpg"
+                  alt="Jesus Youth AJCE seniors and alumni smiling together among tall pine trees during Hearth 2026"
+                  style="object-position: 50% 54%;"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="photo-zoom-hint" data-gallery-counter aria-hidden="true">1 / 3 · Expand ↗</span>
+              </button>
+
+              <div class="gallery-strip" role="tablist" aria-label="Hearth 2026 photos">
+                <button
+                  class="gallery-thumb is-selected"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-gallery-thumb
+                  data-src="images/hearth1.jpg"
+                  data-pos="50% 54%"
+                  data-alt="Jesus Youth AJCE seniors and alumni smiling together among tall pine trees during Hearth 2026"
+                  data-caption="Hearth ’26 — Generations of Jesus Youth AJCE reunited together"
+                >
+                  <img src="images/hearth1.jpg" alt="" loading="eager" decoding="async" />
+                  <span class="thumb-index">01</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/hearth2.jpg"
+                  data-pos="50% 48%"
+                  data-alt="Jesus Youth AJCE alumni family gathered on the amphitheater steps at Amal Jyothi campus"
+                  data-caption="Hearth ’26 — Back on campus grounds where the journey began"
+                >
+                  <img src="images/hearth2.jpg" alt="" loading="lazy" decoding="async" />
+                  <span class="thumb-index">02</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/hearth3.jpg"
+                  data-pos="50% 44%"
+                  data-alt="Joyful wide group selfie of Jesus Youth AJCE seniors and alumni during Hearth 2026"
+                  data-caption="Hearth ’26 — Smiles, stories, and one unbroken family"
+                >
+                  <img src="images/hearth3.jpg" alt="" loading="lazy" decoding="async" />
+                  <span class="thumb-index">03</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="spotlight-footer reveal-item" style="--delay: 500ms">
+            <button class="ghost-button" type="button" data-nav="prev">
+              <span aria-hidden="true">&larr;</span>
+              <span>Farewell</span>
+            </button>
+            <button class="cta-button cta-button--compact" type="button" data-nav="next">
+              <span class="cta-glow" aria-hidden="true"></span>
+              <span class="cta-label">Holy Dukhrana</span>
+              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Event 03 — July 3: Holy Dukhrana of St. Thomas -->
+    <section
+      class="slide slide-spotlight slide-spotlight--dukhrana"
+      id="slide-4"
+      data-slide="4"
+      aria-label="July 3, 2026 — Holy Dukhrana of St. Thomas"
+      aria-hidden="true"
+    >
+      <div class="slide-scroll">
+        <div class="spotlight-shell">
+          <div class="spotlight-grid">
+            <!-- Story Column -->
+            <div class="spotlight-copy">
+              <div class="spotlight-meta reveal-item" style="--delay: 80ms">
+                <span class="event-pill event-pill--crimson">July 3, 2026 · St.Thomas Dukhrana</span>
+              </div>
+
+              <h2 class="spotlight-headline spotlight-headline--crimson reveal-item" style="--delay: 180ms">
+                Holy Dukhrana<br />of <em>St. Thomas.</em>
+              </h2>
+
+              <p class="spotlight-description reveal-item" style="--delay: 300ms">
+                On July 3rd, we commemorated the feast of St. Thomas with the solemn celebration of <strong>Holy Rasa</strong> — the fullest and most sacred form of the Syro-Malabar Qurbana — gathered in deep reverence at Santhom Boys Hostel Chapel.
+              </p>
+
+              <div class="celebrants-card reveal-item" style="--delay: 400ms">
+                <div class="celebrant-row">
+                  <span class="celebrant-role">Main Celebrant</span>
+                  <span class="celebrant-name">Fr. Pious Kochuparambil <em>(Chaplain, JY AJCE)</em></span>
+                </div>
+                <div class="celebrant-row">
+                  <span class="celebrant-role">Co-Celebrants</span>
+                  <span class="celebrant-name">Fr. Thomas Venmanthara <br> Fr. Bipin Kaniamnadackal</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive 4-Photo Stage -->
+            <div class="spotlight-media reveal-item" style="--delay: 240ms" data-gallery="dukhrana">
+              <div class="media-halo media-halo--crimson" aria-hidden="true"></div>
+
+              <button
+                class="spotlight-photo photo-frame photo-frame--stage"
+                type="button"
+                data-gallery-stage
+                data-lightbox-src="images/rasa1.jpg"
+                data-lightbox-caption="Holy Dukhrana of St. Thomas — Solemn Holy Rasa at Santhom Boys Hostel"
+                aria-label="View active Holy Dukhrana photo in full screen"
+              >
+                <img
+                  src="images/rasa1.jpg"
+                  alt="Priests and altar servers at the altar during the Holy Rasa celebrating the Dukhrana of St. Thomas"
+                  style="object-position: 50% 48%;"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="photo-zoom-hint" data-gallery-counter aria-hidden="true">1 / 4 · Expand ↗</span>
+              </button>
+
+              <div class="gallery-strip gallery-strip--4" role="tablist" aria-label="Holy Dukhrana photos">
+                <button
+                  class="gallery-thumb is-selected"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-gallery-thumb
+                  data-src="images/rasa1.jpg"
+                  data-pos="50% 48%"
+                  data-alt="Priests and altar servers at the altar during the Holy Rasa celebrating the Dukhrana of St. Thomas"
+                  data-caption="Holy Dukhrana of St. Thomas — Solemn Holy Rasa at Santhom Boys Hostel"
+                >
+                  <img src="images/rasa1.jpg" alt="" style="object-position: 50% 48%;" loading="eager" decoding="async" />
+                  <span class="thumb-index">01</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/rasa2.jpg"
+                  data-pos="50% 38%"
+                  data-alt="Three celebrants kneeling in prayer in the sanctuary surrounded by students during Holy Rasa"
+                  data-caption="Holy Rasa — Led by Fr. Pious Kochuparambil, Fr. Thomas Venmanthara & Fr. Bipin Kaniamnadackal"
+                >
+                  <img src="images/rasa2.jpg" alt="" style="object-position: 50% 38%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">02</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/rasa3.jpg"
+                  data-pos="50% 32%"
+                  data-alt="Close liturgical moment of the three priests in prayer during Holy Rasa"
+                  data-caption="Holy Dukhrana — Moments of deep reverence and prayer in the Syro-Malabar liturgy"
+                >
+                  <img src="images/rasa3.jpg" alt="" style="object-position: 50% 32%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">03</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/rasa4.jpg"
+                  data-pos="50% 66%"
+                  data-alt="Priest and altar servers standing together outside the chapel after the Holy Rasa celebration"
+                  data-caption="Holy Dukhrana of St. Thomas — Celebrant and altar servers after Holy Rasa"
+                >
+                  <img src="images/rasa4.jpg" alt="" style="object-position: 50% 66%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">04</span>
+                </button>
+              </div>
+
+              <blockquote class="event-blessing event-blessing--dukhrana reveal-item" style="--delay: 420ms">
+                “Thomas, who was called the Twin, said to his fellow disciples, ‘Let us also go, that we may die with him.’”
+                <span>John 11:16</span>
+              </blockquote>
+            </div>
+          </div>
+
+          <footer class="spotlight-footer reveal-item" style="--delay: 500ms">
+            <button class="ghost-button" type="button" data-nav="prev">
+              <span aria-hidden="true">&larr;</span>
+              <span>Hearth ’26</span>
+            </button>
+            <button class="cta-button cta-button--compact" type="button" data-nav="next">
+              <span class="cta-glow" aria-hidden="true"></span>
+              <span class="cta-label">Dawnfire ’26</span>
+              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Event 04 — August 2026: Dawnfire '26 -->
+    <section
+      class="slide slide-spotlight slide-spotlight--dawnfire"
+      id="slide-5"
+      data-slide="5"
+      aria-label="August 2026 — Dawnfire '26 Freshers Welcome"
+      aria-hidden="true"
+    >
+      <div class="slide-scroll">
+        <div class="spotlight-shell">
+          <div class="spotlight-grid spotlight-grid--reverse">
+            <!-- Story Column -->
+            <div class="spotlight-copy">
+              <div class="spotlight-meta reveal-item" style="--delay: 80ms">
+                <span class="event-pill event-pill--dawnfire">August 12, 2026 · Freshers Welcome</span>
+              </div>
+
+              <h2 class="spotlight-headline spotlight-headline--dawnfire reveal-item" style="--delay: 180ms">
+                Dawnfire <em>’26.</em>
+              </h2>
+
+              <p class="spotlight-description reveal-item" style="--delay: 300ms">
+                Welcoming newly admitted students into our campus family, <strong>Dawnfire ’26</strong> sparked a new chapter of faith and friendship through insightful sessions, lively spiritual games, and a culminating Eucharistic celebration — inviting every heart to dive deeper into joyful spirituality.
+              </p>
+
+              <div class="celebrants-card celebrants-card--dawnfire reveal-item" style="--delay: 400ms">
+                <div class="celebrant-row">
+                  <span class="celebrant-role">Insightful Sessions By</span>
+                  <span class="celebrant-name">Fr. Martin Peter · Fr. Pious Kochuparambil · Mr. Aibal Jose · Mr. Emmanuel</span>
+                </div>
+                <div class="celebrant-row">
+                  <span class="celebrant-role">Highlights</span>
+                  <span class="celebrant-name">Spiritual Games &amp; Eucharistic Celebration</span>
+                </div>
+              </div>
+              <blockquote class="event-blessing reveal-item" style="--delay: 410ms">
+                “This is the day that the Lord has made; let us rejoice and be glad in it.”
+                <span>Psalms 118:24</span>
+              </blockquote>
+            </div>
+
+            <!-- Interactive 2-Photo Stage -->
+            <div class="spotlight-media reveal-item" style="--delay: 240ms" data-gallery="dawnfire">
+              <div class="media-halo media-halo--dawnfire" aria-hidden="true"></div>
+
+              <button
+                class="spotlight-photo photo-frame photo-frame--stage"
+                type="button"
+                data-gallery-stage
+                data-lightbox-src="images/df1.jpg"
+                data-lightbox-caption="Dawnfire ’26 — Welcoming our newly admitted students into the Jesus Youth AJCE family"
+                aria-label="View active Dawnfire 2026 photo in full screen"
+              >
+                <img
+                  src="images/df1.jpg"
+                  alt="Jesus Youth AJCE students and freshers gathered in front of the glowing DAWNFIRE stage screen"
+                  style="object-position: 50% 55%;"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="photo-zoom-hint" data-gallery-counter aria-hidden="true">1 / 4 · Expand ↗</span>
+              </button>
+
+              <div class="gallery-strip gallery-strip--4" role="tablist" aria-label="Dawnfire 2026 photos">
+                <button
+                  class="gallery-thumb is-selected"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-gallery-thumb
+                  data-src="images/df1.jpg"
+                  data-pos="50% 55%"
+                  data-alt="Jesus Youth AJCE students and freshers gathered in front of the glowing DAWNFIRE stage screen"
+                  data-caption="Dawnfire ’26 — Welcoming our newly admitted students into the Jesus Youth AJCE family"
+                >
+                  <img src="images/df1.jpg" alt="" style="object-position: 50% 55%;" loading="eager" decoding="async" />
+                  <span class="thumb-index">01</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/df2.jpg"
+                  data-pos="50% 45%"
+                  data-alt="Joyful group selfie with Father and students during Dawnfire 2026"
+                  data-caption="Dawnfire ’26 — Joyful smiles, fellowship, and a new year ignited in faith"
+                >
+                  <img src="images/df2.jpg" alt="" style="object-position: 50% 45%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">02</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/df3.jpeg"
+                  data-pos="50% 72%"
+                  data-alt="Students gathered in small circles for fellowship sharing and spiritual games during Dawnfire 2026"
+                  data-caption="Dawnfire ’26 — Small-group fellowship and spiritual games"
+                >
+                  <img src="images/df3.jpeg" alt="" style="object-position: 50% 72%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">03</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/df4.jpeg"
+                  data-pos="50% 82%"
+                  data-alt="Fr. Martin Peter addressing the newly admitted students during Dawnfire 2026"
+                  data-caption="Dawnfire ’26 — Fr. Martin Peter addressing the newly admitted students"
+                >
+                  <img src="images/df4.jpeg" alt="" style="object-position: 50% 82%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">04</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="spotlight-footer reveal-item" style="--delay: 500ms">
+            <button class="ghost-button" type="button" data-nav="prev">
+              <span aria-hidden="true">&larr;</span>
+              <span>Holy Dukhrana</span>
+            </button>
+            <button class="cta-button cta-button--compact" type="button" data-nav="next">
+              <span class="cta-glow" aria-hidden="true"></span>
+              <span class="cta-label">Bharananganam</span>
+              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Event 05 — August 16, 2026: Bharananganam Pilgrimage -->
+    <section
+      class="slide slide-spotlight slide-spotlight--pilgrimage"
+      id="slide-6"
+      data-slide="6"
+      aria-label="August 16, 2026 — Bharananganam Pilgrimage"
+      aria-hidden="true"
+    >
+      <div class="slide-scroll">
+        <div class="spotlight-shell">
+          <div class="spotlight-grid">
+            <!-- Story Column -->
+            <div class="spotlight-copy">
+              <div class="spotlight-meta reveal-item" style="--delay: 80ms">
+                <span class="event-pill event-pill--pilgrimage">August 16, 2026 · Spiritual Pilgrimage</span>
+              </div>
+
+              <h2 class="spotlight-headline spotlight-headline--pilgrimage reveal-item" style="--delay: 180ms">
+                Bharananganam<br /><em>Pilgrimage.</em>
+              </h2>
+
+              <p class="spotlight-description reveal-item" style="--delay: 300ms">
+                On August 16th, together with the <strong>Catholic Students Movement (CSM) AJCE</strong>, we embarked on a sacred pilgrimage to Bharananganam — the spiritual roots and resting place of <strong>St. Alphonsa</strong>, the first canonized saint from India in the Catholic Church. United in devotion, we celebrated Holy Mass at the Shrine Church and offered our prayers at her holy tomb.
+              </p>
+
+              <blockquote class="event-blessing reveal-item" style="--delay: 410ms">
+                "I have completely abandoned myself to Jesus. Let Him do with me as He wills"
+                <span>St. Alphonsa</span>
+              </blockquote>
+            </div>
+
+            <!-- Interactive 3-Photo Stage -->
+            <div class="spotlight-media reveal-item" style="--delay: 240ms" data-gallery="bharananganam">
+              <div class="media-halo media-halo--pilgrimage" aria-hidden="true"></div>
+
+              <button
+                class="spotlight-photo photo-frame photo-frame--stage"
+                type="button"
+                data-gallery-stage
+                data-lightbox-src="images/bh1.jpg"
+                data-lightbox-caption="Bharananganam Pilgrimage — Offering prayers together around the holy tomb of St. Alphonsa"
+                aria-label="View active Bharananganam Pilgrimage photo in full screen"
+              >
+                <img
+                  src="images/bh1.jpg"
+                  alt="Priests and students gathered in silent prayer around the flower-draped holy tomb of St. Alphonsa"
+                  style="object-position: 50% 56%;"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="photo-zoom-hint" data-gallery-counter aria-hidden="true">1 / 3 · Expand ↗</span>
+              </button>
+
+              <div class="gallery-strip" role="tablist" aria-label="Bharananganam Pilgrimage photos">
+                <button
+                  class="gallery-thumb is-selected"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-gallery-thumb
+                  data-src="images/bh1.jpg"
+                  data-pos="50% 56%"
+                  data-alt="Priests and students gathered in silent prayer around the flower-draped holy tomb of St. Alphonsa"
+                  data-caption="Bharananganam Pilgrimage — Offering prayers together around the holy tomb of St. Alphonsa"
+                >
+                  <img src="images/bh1.jpg" alt="" style="object-position: 50% 56%;" loading="eager" decoding="async" />
+                  <span class="thumb-index">01</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/bh2.jpg"
+                  data-pos="50% 52%"
+                  data-alt="Jesus Youth AJCE and CSM AJCE students gathered in front of St. Alphonsa Shrine Church and Pilgrim Centre, Bharananganam"
+                  data-caption="Bharananganam Pilgrimage — JY AJCE & CSM AJCE at St. Alphonsa Shrine Church & Pilgrim Centre"
+                >
+                  <img src="images/bh2.jpg" alt="" style="object-position: 50% 52%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">02</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/bh3.jpg"
+                  data-pos="50% 42%"
+                  data-alt="Joyful group selfie with our priests and fellow students at St. Alphonsa Shrine, Bharananganam"
+                  data-caption="Bharananganam Pilgrimage — Joyful fellowship with our priests and fellow students"
+                >
+                  <img src="images/bh3.jpg" alt="" style="object-position: 50% 42%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">03</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="spotlight-footer reveal-item" style="--delay: 500ms">
+            <button class="ghost-button" type="button" data-nav="prev">
+              <span aria-hidden="true">&larr;</span>
+              <span>Dawnfire ’26</span>
+            </button>
+            <span class="month-tag-note">More memories unfolding soon · 2026</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Photo viewer"
+  >
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo viewer">
+      &times;
+    </button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-nav--prev" type="button" aria-label="Previous photo">
+      &larr;
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+    <button id="lightbox-next" class="lightbox-nav lightbox-nav--next" type="button" aria-label="Next photo">
+      &rarr;
+    </button>
+  </div>
+
+  <script src="audio.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
