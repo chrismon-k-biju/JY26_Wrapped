@@ -58,6 +58,17 @@
     audioCue.addEventListener("click", handleAudioToggle);
   }
 
+  // Gently pause site ambient music when user opens an external song/video
+  document.querySelectorAll("[data-pause-ambient]").forEach((el) => {
+    el.addEventListener("click", () => {
+      if (soundtrack.isPlaying) {
+        soundtrack.stop();
+        userExplicitlyMuted = true;
+        updateAudioUI(false);
+      }
+    });
+  });
+
   /* ========================================================================
      2. Story Slide Controller (Ready for Multi-Slide Expansion)
      ======================================================================== */
