@@ -162,39 +162,58 @@
     const stage = gallery.querySelector("[data-gallery-stage]");
     const stageImg = stage ? stage.querySelector("img") : null;
     const counter = gallery.querySelector("[data-gallery-counter]");
+    const prevBtn = gallery.querySelector("[data-gallery-prev]");
+    const nextBtn = gallery.querySelector("[data-gallery-next]");
     const thumbs = Array.from(gallery.querySelectorAll("[data-gallery-thumb]"));
 
     if (!stage || !stageImg || !thumbs.length) return;
 
-    thumbs.forEach((thumb, idx) => {
-      thumb.addEventListener("click", () => {
-        const src = thumb.getAttribute("data-src") || "";
-        const pos = thumb.getAttribute("data-pos") || "50% 50%";
-        const fit = thumb.getAttribute("data-fit") || "cover";
-        const alt = thumb.getAttribute("data-alt") || "";
-        const caption = thumb.getAttribute("data-caption") || "";
+    let activeIdx = 0;
 
-        thumbs.forEach((t, tIdx) => {
-          const active = tIdx === idx;
-          t.classList.toggle("is-selected", active);
-          t.setAttribute("aria-selected", String(active));
-        });
+    function selectThumb(idx, shouldScroll) {
+      activeIdx = (idx + thumbs.length) % thumbs.length;
+      const thumb = thumbs[activeIdx];
+      const src = thumb.getAttribute("data-src") || "";
+      const pos = thumb.getAttribute("data-pos") || "50% 50%";
+      const fit = thumb.getAttribute("data-fit") || "cover";
+      const alt = thumb.getAttribute("data-alt") || "";
+      const caption = thumb.getAttribute("data-caption") || "";
 
-        stage.classList.add("is-swapping");
-        window.setTimeout(() => {
-          stageImg.src = src;
-          stageImg.alt = alt;
-          stageImg.style.objectPosition = pos;
-          stageImg.style.objectFit = fit;
-          stage.setAttribute("data-lightbox-src", src);
-          stage.setAttribute("data-lightbox-caption", caption);
-          if (counter) {
-            counter.textContent = `${idx + 1} / ${thumbs.length} · Expand ↗`;
-          }
-          stage.classList.remove("is-swapping");
-        }, 140);
+      thumbs.forEach((t, tIdx) => {
+        const active = tIdx === activeIdx;
+        t.classList.toggle("is-selected", active);
+        t.setAttribute("aria-selected", String(active));
       });
+
+      if (shouldScroll && typeof thumb.scrollIntoView === "function") {
+        thumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+
+      stage.classList.add("is-swapping");
+      window.setTimeout(() => {
+        stageImg.src = src;
+        stageImg.alt = alt;
+        stageImg.style.objectPosition = pos;
+        stageImg.style.objectFit = fit;
+        stage.setAttribute("data-lightbox-src", src);
+        stage.setAttribute("data-lightbox-caption", caption);
+        if (counter) {
+          counter.textContent = `${activeIdx + 1} / ${thumbs.length} · Expand ↗`;
+        }
+        stage.classList.remove("is-swapping");
+      }, 140);
+    }
+
+    thumbs.forEach((thumb, idx) => {
+      thumb.addEventListener("click", () => selectThumb(idx, true));
     });
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => selectThumb(activeIdx - 1, true));
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => selectThumb(activeIdx + 1, true));
+    }
   });
 
   /* ========================================================================
