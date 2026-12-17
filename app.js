@@ -159,6 +159,7 @@
       thumb.addEventListener("click", () => {
         const src = thumb.getAttribute("data-src") || "";
         const pos = thumb.getAttribute("data-pos") || "50% 50%";
+        const fit = thumb.getAttribute("data-fit") || "cover";
         const alt = thumb.getAttribute("data-alt") || "";
         const caption = thumb.getAttribute("data-caption") || "";
 
@@ -173,6 +174,7 @@
           stageImg.src = src;
           stageImg.alt = alt;
           stageImg.style.objectPosition = pos;
+          stageImg.style.objectFit = fit;
           stage.setAttribute("data-lightbox-src", src);
           stage.setAttribute("data-lightbox-caption", caption);
           if (counter) {

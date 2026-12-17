@@ -843,8 +843,36 @@ body[data-active-slide="5"] .aurora-crimson {
   );
 }
 
-/* Slide 7 — Bharananganam Pilgrimage: Electric Sapphire, Luminous Sky & Rose-Petal */
+/* Slide 7 — PrayVault Launch: Electric Aqua-Teal, Cyan & Sunlit Gold */
 body[data-active-slide="6"] .aurora-gold {
+  background: radial-gradient(
+    circle,
+    rgba(20, 241, 217, 0.44) 0%,
+    rgba(6, 182, 212, 0.2) 48%,
+    transparent 74%
+  );
+}
+
+body[data-active-slide="6"] .aurora-ember {
+  background: radial-gradient(
+    circle,
+    rgba(253, 224, 71, 0.32) 0%,
+    rgba(45, 212, 191, 0.16) 50%,
+    transparent 74%
+  );
+}
+
+body[data-active-slide="6"] .aurora-crimson {
+  background: radial-gradient(
+    circle,
+    rgba(6, 182, 212, 0.46) 0%,
+    rgba(16, 185, 129, 0.18) 52%,
+    transparent 74%
+  );
+}
+
+/* Slide 8 — Bharananganam Pilgrimage: Electric Sapphire, Luminous Sky & Rose-Petal */
+body[data-active-slide="7"] .aurora-gold {
   background: radial-gradient(
     circle,
     rgba(56, 189, 248, 0.44) 0%,
@@ -853,7 +881,7 @@ body[data-active-slide="6"] .aurora-gold {
   );
 }
 
-body[data-active-slide="6"] .aurora-ember {
+body[data-active-slide="7"] .aurora-ember {
   background: radial-gradient(
     circle,
     rgba(244, 114, 182, 0.4) 0%,
@@ -862,7 +890,7 @@ body[data-active-slide="6"] .aurora-ember {
   );
 }
 
-body[data-active-slide="6"] .aurora-crimson {
+body[data-active-slide="7"] .aurora-crimson {
   background: radial-gradient(
     circle,
     rgba(37, 99, 235, 0.48) 0%,
@@ -974,6 +1002,13 @@ body[data-active-slide="6"] .aurora-crimson {
   box-shadow: 0 0 24px rgba(255, 107, 43, 0.22);
 }
 
+.event-pill--prayvault {
+  background: rgba(20, 241, 217, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.48);
+  color: #5eead4;
+  box-shadow: 0 0 24px rgba(20, 241, 217, 0.2);
+}
+
 .event-pill--pilgrimage {
   background: rgba(56, 189, 248, 0.15);
   border: 1px solid rgba(56, 189, 248, 0.46);
@@ -1017,6 +1052,13 @@ body[data-active-slide="6"] .aurora-crimson {
 
 .spotlight-headline--dawnfire em {
   background: linear-gradient(120deg, #ffc837 0%, #ff7b29 56%, #ff4f8b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.spotlight-headline--prayvault em {
+  background: linear-gradient(120deg, #14f1d9 0%, #38bdf8 52%, #fde047 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1096,6 +1138,69 @@ body[data-active-slide="6"] .aurora-crimson {
 
 .celebrants-card--dawnfire .celebrant-role {
   color: #ffc837;
+}
+
+.celebrants-card--prayvault {
+  border-left-color: #14f1d9;
+  background: linear-gradient(
+    115deg,
+    rgba(20, 241, 217, 0.13) 0%,
+    rgba(6, 182, 212, 0.08) 54%,
+    rgba(253, 224, 71, 0.09) 100%
+  );
+}
+
+.celebrants-card--prayvault .celebrant-role {
+  color: #5eead4;
+}
+
+/* Live External Website Link Pill */
+.external-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 212, 191, 0.48);
+  background: linear-gradient(135deg, rgba(20, 241, 217, 0.16), rgba(6, 182, 212, 0.12));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ecfeff;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 22px rgba(20, 241, 217, 0.16);
+  transition:
+    transform 260ms var(--ease-editorial),
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 260ms ease;
+}
+
+.external-link-pill:hover {
+  transform: translateY(-2px);
+  border-color: #5eead4;
+  background: linear-gradient(135deg, rgba(20, 241, 217, 0.26), rgba(253, 224, 71, 0.14));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), 0 0 28px rgba(20, 241, 217, 0.3);
+}
+
+.external-link-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #14f1d9;
+  box-shadow: 0 0 10px #14f1d9;
+}
+
+.external-link-arrow {
+  color: #fde047;
+  font-size: 0.96em;
+  transition: transform 240ms var(--ease-editorial);
+}
+
+.external-link-pill:hover .external-link-arrow {
+  transform: translate(2px, -2px);
 }
 
 .celebrants-card--pilgrimage {
@@ -1201,6 +1306,10 @@ body[data-active-slide="6"] .aurora-crimson {
   background: linear-gradient(135deg, rgba(255, 200, 55, 0.46), rgba(255, 107, 43, 0.44), rgba(109, 40, 217, 0.38));
 }
 
+.media-halo--prayvault {
+  background: linear-gradient(135deg, rgba(20, 241, 217, 0.46), rgba(6, 182, 212, 0.42), rgba(253, 224, 71, 0.32));
+}
+
 .media-halo--pilgrimage {
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.48), rgba(37, 99, 235, 0.42), rgba(244, 114, 182, 0.36));
 }
@@ -1291,6 +1400,11 @@ body[data-active-slide="6"] .aurora-crimson {
 .slide-spotlight--dawnfire .photo-frame:hover .photo-zoom-hint {
   background: rgba(255, 107, 43, 0.3);
   border-color: rgba(255, 200, 55, 0.78);
+}
+
+.slide-spotlight--prayvault .photo-frame:hover .photo-zoom-hint {
+  background: rgba(20, 241, 217, 0.28);
+  border-color: rgba(94, 234, 212, 0.78);
 }
 
 .slide-spotlight--pilgrimage .photo-frame:hover .photo-zoom-hint {
@@ -1449,6 +1563,27 @@ body[data-active-slide="6"] .aurora-crimson {
 .slide-spotlight--dawnfire .gallery-thumb.is-selected .thumb-index {
   background: linear-gradient(135deg, #ff6b2b, #ffc837);
   color: #140905;
+}
+
+/* Slide 7 — PrayVault Launch stage proportion & aqua-gold active ring */
+.slide-spotlight--prayvault .photo-frame--stage {
+  aspect-ratio: 16 / 10;
+  max-height: 45vh;
+  background: radial-gradient(circle at center, rgba(20, 38, 46, 0.92), rgba(8, 12, 18, 0.96));
+}
+
+.slide-spotlight--prayvault .spotlight-media {
+  gap: 10px;
+}
+
+.slide-spotlight--prayvault .gallery-thumb.is-selected {
+  border-color: #14f1d9;
+  box-shadow: 0 0 0 1px rgba(20, 241, 217, 0.52), 0 8px 22px rgba(6, 182, 212, 0.3);
+}
+
+.slide-spotlight--prayvault .gallery-thumb.is-selected .thumb-index {
+  background: linear-gradient(135deg, #14f1d9, #fde047);
+  color: #061414;
 }
 
 /* Slide 7 — Bharananganam Pilgrimage stage proportion & sapphire-rose active ring */
