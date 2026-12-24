@@ -81,6 +81,35 @@
   let isLightboxOpen = false;
   document.body.dataset.activeSlide = "0";
 
+  function animateCounters(slideEl) {
+    if (!slideEl) return;
+    const counters = slideEl.querySelectorAll("[data-count-to]");
+    counters.forEach((el) => {
+      const target = Number(el.getAttribute("data-count-to")) || 0;
+      const suffix = el.getAttribute("data-count-suffix") || "";
+      if (prefersReducedMotion || target <= 0) {
+        el.textContent = `${target.toLocaleString()}${suffix}`;
+        return;
+      }
+
+      const duration = 1150;
+      const startTime = window.performance.now();
+      el.textContent = `0${suffix}`;
+
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(eased * target);
+        el.textContent = `${value.toLocaleString()}${suffix}`;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      }
+
+      window.requestAnimationFrame(step);
+    });
+  }
+
   function goToSlide(targetIndex) {
     if (targetIndex < 0 || targetIndex >= slides.length || targetIndex === currentSlideIndex) {
       return;
@@ -113,6 +142,7 @@
 
     currentSlideIndex = targetIndex;
     document.body.dataset.activeSlide = String(currentSlideIndex);
+    animateCounters(nextSlide);
 
     // Update top Wrapped progress segments
     progressSegments.forEach((seg, idx) => {
@@ -144,9 +174,9 @@
     });
   });
 
-  progressSegments.forEach((segment) => {
-    segment.addEventListener("click", () => {
-      const target = Number(segment.getAttribute("data-slide-target"));
+  document.querySelectorAll("[data-slide-target]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const target = Number(trigger.getAttribute("data-slide-target"));
       if (!Number.isNaN(target)) {
         goToSlide(target);
       }
