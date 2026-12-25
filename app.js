@@ -469,7 +469,8 @@
     }
   });
 
-  // Touch swipe navigation for mobile story feel
+  // Touch gesture tracking (prevents drags/scrolls from firing stray taps;
+  // horizontal swipe browsing applies only inside the full-screen Lightbox)
   let touchStartX = 0;
   let touchStartY = 0;
   let lastTouchSwipeAt = 0;
@@ -491,26 +492,20 @@
       const dx = event.changedTouches[0].clientX - touchStartX;
       const dy = event.changedTouches[0].clientY - touchStartY;
 
-      if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (Math.abs(dx) > 16 || Math.abs(dy) > 16) {
         lastTouchSwipeAt = Date.now();
+      }
 
-        if (isLightboxOpen) {
-          if (activeLightboxItems.length > 1) {
-            if (dx < 0) {
-              showLightboxItem(lightboxIndex + 1);
-            } else {
-              showLightboxItem(lightboxIndex - 1);
-            }
-          }
-          return;
-        }
-
-        if (isReplayModalOpen) return;
-
+      if (
+        isLightboxOpen &&
+        activeLightboxItems.length > 1 &&
+        Math.abs(dx) > 54 &&
+        Math.abs(dx) > Math.abs(dy) * 1.4
+      ) {
         if (dx < 0) {
-          goToSlide(currentSlideIndex + 1);
+          showLightboxItem(lightboxIndex + 1);
         } else {
-          goToSlide(currentSlideIndex - 1);
+          showLightboxItem(lightboxIndex - 1);
         }
       }
     },
