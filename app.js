@@ -368,8 +368,55 @@
     });
   }
 
-  // Keyboard navigation (handles both lightbox and slide deck)
+  // Keyboard navigation (handles modal, lightbox, and slide deck)
+  const replayModal = document.getElementById("replay-modal");
+  const replayTrigger = document.getElementById("replay-trigger");
+  const replayConfirm = document.getElementById("replay-confirm");
+  const replayCancel = document.getElementById("replay-cancel");
+  let isReplayModalOpen = false;
+
+  function openReplayModal() {
+    if (!replayModal) return;
+    isReplayModalOpen = true;
+    replayModal.classList.add("is-open");
+    replayModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeReplayModal() {
+    if (!replayModal || !isReplayModalOpen) return;
+    isReplayModalOpen = false;
+    replayModal.classList.remove("is-open");
+    replayModal.setAttribute("aria-hidden", "true");
+  }
+
+  if (replayTrigger) {
+    replayTrigger.addEventListener("click", openReplayModal);
+  }
+  if (replayCancel) {
+    replayCancel.addEventListener("click", closeReplayModal);
+  }
+  if (replayConfirm) {
+    replayConfirm.addEventListener("click", () => {
+      closeReplayModal();
+      goToSlide(0);
+    });
+  }
+  if (replayModal) {
+    replayModal.addEventListener("click", (event) => {
+      if (event.target === replayModal) {
+        closeReplayModal();
+      }
+    });
+  }
+
   document.addEventListener("keydown", (event) => {
+    if (isReplayModalOpen) {
+      if (event.key === "Escape") {
+        closeReplayModal();
+      }
+      return;
+    }
+
     if (isLightboxOpen) {
       if (event.key === "Escape") {
         closeLightbox();
