@@ -15,7 +15,7 @@
   });
 
   /* ========================================================================
-     1. Ambient Audio Synchronization
+     1. Ambient Audio Synchronization (Starts from Opening Slide)
      ======================================================================== */
   const soundtrack = new window.AmbientSoundtrack();
   let userExplicitlyMuted = false;
@@ -45,10 +45,16 @@
     }
   }
 
+  soundtrack.onStateChange(updateAudioUI);
+
   function handleAudioToggle() {
-    const isNowPlaying = soundtrack.toggle();
-    userExplicitlyMuted = !isNowPlaying;
-    updateAudioUI(isNowPlaying);
+    if (soundtrack.isPlaying) {
+      userExplicitlyMuted = true;
+      soundtrack.stop();
+    } else {
+      userExplicitlyMuted = false;
+      soundtrack.start();
+    }
   }
 
   if (soundPill) {
@@ -58,13 +64,42 @@
     audioCue.addEventListener("click", handleAudioToggle);
   }
 
+  // Attempt immediate autoplay from Slide 1; if blocked by browser policy,
+  // seamlessly unlock on the very first user tap, click, or keypress.
+  function removeUnlockListeners() {
+    document.removeEventListener("pointerdown", unlockOnFirstGesture, true);
+    document.removeEventListener("keydown", unlockOnFirstGesture, true);
+  }
+
+  function unlockOnFirstGesture(event) {
+    if (userExplicitlyMuted || soundtrack.isPlaying) {
+      removeUnlockListeners();
+      return;
+    }
+    if (event.target && event.target.closest && event.target.closest("#sound-pill, #audio-cue")) {
+      removeUnlockListeners();
+      return;
+    }
+    soundtrack.start().then((started) => {
+      if (started) {
+        removeUnlockListeners();
+      }
+    });
+  }
+
+  soundtrack.start().then((started) => {
+    if (!started && !userExplicitlyMuted) {
+      document.addEventListener("pointerdown", unlockOnFirstGesture, true);
+      document.addEventListener("keydown", unlockOnFirstGesture, true);
+    }
+  });
+
   // Gently pause site ambient music when user opens an external song/video
   document.querySelectorAll("[data-pause-ambient]").forEach((el) => {
     el.addEventListener("click", () => {
       if (soundtrack.isPlaying) {
         soundtrack.stop();
         userExplicitlyMuted = true;
-        updateAudioUI(false);
       }
     });
   });
@@ -156,8 +191,7 @@
     beginBtn.addEventListener("click", () => {
       // Gently start ambient music on journey start unless user explicitly muted it
       if (!soundtrack.isPlaying && !userExplicitlyMuted) {
-        const started = soundtrack.start();
-        updateAudioUI(started);
+        soundtrack.start();
       }
       goToSlide(1);
     });
@@ -438,6 +472,7 @@
   // Touch swipe navigation for mobile story feel
   let touchStartX = 0;
   let touchStartY = 0;
+  let lastTouchSwipeAt = 0;
 
   document.addEventListener(
     "touchstart",
@@ -457,6 +492,8 @@
       const dy = event.changedTouches[0].clientY - touchStartY;
 
       if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        lastTouchSwipeAt = Date.now();
+
         if (isLightboxOpen) {
           if (activeLightboxItems.length > 1) {
             if (dx < 0) {
@@ -468,6 +505,8 @@
           return;
         }
 
+        if (isReplayModalOpen) return;
+
         if (dx < 0) {
           goToSlide(currentSlideIndex + 1);
         } else {
@@ -477,6 +516,38 @@
     },
     { passive: true }
   );
+
+  // Spotify Wrapped / Stories-style left/right screen tap & click navigation
+  const storyDeck = document.getElementById("story-deck");
+  if (storyDeck) {
+    storyDeck.addEventListener("click", (event) => {
+      if (isLightboxOpen || isReplayModalOpen) return;
+      if (Date.now() - lastTouchSwipeAt < 350) return;
+
+      // Ignore clicks on interactive controls, photos, links, or text selections
+      if (
+        event.target.closest(
+          "button, a, [role='button'], [role='tab'], .gallery-strip, .story-chrome, .confirm-modal, .lightbox, input, textarea, select"
+        )
+      ) {
+        return;
+      }
+
+      const selection = window.getSelection ? window.getSelection().toString().trim() : "";
+      if (selection.length > 0) return;
+
+      const isRightSide = event.clientX >= window.innerWidth / 2;
+      if (isRightSide) {
+        // Start ambient soundtrack gently if advancing from the opening cover
+        if (currentSlideIndex === 0 && !soundtrack.isPlaying && !userExplicitlyMuted) {
+          soundtrack.start();
+        }
+        goToSlide(currentSlideIndex + 1);
+      } else {
+        goToSlide(currentSlideIndex - 1);
+      }
+    });
+  }
 
   /* ========================================================================
      3. Golden Dust Motes / Sanctuary Light Particles Canvas

@@ -202,7 +202,7 @@ button:focus-visible {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  gap: 8px;
+  gap: clamp(2px, 0.7vw, 7px);
   pointer-events: auto;
 }
 
@@ -337,9 +337,11 @@ body.is-loaded .progress-segment.is-active .progress-fill {
   position: relative;
   z-index: 10;
   width: 100%;
+  max-width: 100%;
+  height: 100vh;
   height: 100dvh;
-  height: 100svh;
-  min-height: 100vh;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .slide {
@@ -1411,11 +1413,13 @@ body[data-active-slide="19"] .aurora-crimson {
 .spotlight-headline {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(2.85rem, 6.2vw, 5rem);
-  line-height: 0.94;
+  font-size: clamp(2rem, 6.2vw, 4.85rem);
+  line-height: 0.96;
   letter-spacing: -0.025em;
   color: var(--text-ivory);
   text-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .spotlight-headline em {
@@ -3411,37 +3415,160 @@ body.is-loaded .slide.is-active .reveal-item {
   .spotlight-grid,
   .spotlight-grid--reverse {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
   }
 
   .spotlight-media {
     order: -1;
   }
 
-  .spotlight-shell {
+  .spotlight-shell,
+  .minutes-shell,
+  .programmes-shell {
     justify-content: flex-start;
   }
 
   .spotlight-footer {
-    justify-content: center;
+    justify-content: space-between;
     text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .story-chrome {
+    padding: calc(10px + var(--safe-top)) 12px 0;
+  }
+
+  .chrome-bar {
+    margin-top: 10px;
+  }
+
+  .slide {
+    padding: calc(64px + var(--safe-top)) 16px calc(20px + var(--safe-bottom));
+  }
+
+  .slide-scroll {
+    padding: calc(64px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
+  }
+
+  .spotlight-shell,
+  .spotlight-copy,
+  .spotlight-media,
+  .spotlight-grid,
+  .spotlight-grid--reverse {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .spotlight-copy {
+    gap: 12px;
+  }
+
+  .event-pill {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    padding: 5px 11px;
+    max-width: 100%;
+  }
+
+  .spotlight-headline {
+    font-size: clamp(1.95rem, 8.6vw, 2.75rem);
+  }
+
+  .spotlight-description {
+    font-size: 0.9rem;
+    line-height: 1.62;
+  }
+
+  .event-blessing {
+    font-size: 0.9rem;
+    padding: 9px 12px;
+  }
+
+  .photo-frame {
+    border-radius: 18px;
+  }
+
+  .photo-frame--stage,
+  .photo-frame--single,
+  .photo-frame--wide,
+  .photo-frame--collage,
+  .slide-spotlight--dukhrana .photo-frame--stage,
+  .slide-spotlight--dawnfire .photo-frame--stage,
+  .slide-spotlight--prayvault .photo-frame--stage,
+  .slide-spotlight--pilgrimage .photo-frame--stage,
+  .slide-spotlight--kannukal .photo-frame--stage,
+  .slide-spotlight--elder .photo-frame--stage,
+  .slide-spotlight--impulse .photo-frame--stage,
+  .slide-spotlight--sadanam .photo-frame--stage,
+  .slide-spotlight--marian .photo-frame--stage,
+  .slide-spotlight--christmas .photo-frame--stage {
+    max-height: 36vh;
+  }
+
+  .gallery-strip--filmstrip .gallery-thumb {
+    flex: 0 0 82px;
+  }
+
+  .minutes-number {
+    font-size: clamp(2.65rem, 13vw, 4.1rem);
+  }
+
+  .minutes-photo {
+    max-height: 30vh;
+  }
+
+  .album-title,
+  .finale-headline,
+  .next-headline {
+    font-size: clamp(2rem, 9.2vw, 3rem);
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .spotlight-footer {
+    gap: 10px;
+    padding-bottom: 6px;
+  }
+
+  .spotlight-footer .ghost-button,
+  .spotlight-footer .cta-button--compact {
+    padding: 10px 15px;
+    font-size: 0.8rem;
+    width: auto;
+  }
+
+  .stat-pill {
+    flex: 1 1 120px;
+    min-width: 118px;
+    padding: 10px 8px;
+  }
+
+  .celebrants-card {
+    padding: 11px 13px;
   }
 }
 
 @media (max-width: 520px) {
   .micro-tag {
-    letter-spacing: 0.18em;
-    gap: 7px;
+    letter-spacing: 0.14em;
+    gap: 6px;
+    font-size: 0.66rem;
   }
 
   .main-headline {
-    font-size: clamp(2.55rem, 12.2vw, 3.6rem);
+    font-size: clamp(2.2rem, 10.5vw, 3.3rem);
     line-height: 0.98;
   }
 
   .cta-button {
-    width: min(100%, 280px);
-    padding: 15px 28px;
+    width: min(100%, 270px);
+    padding: 14px 24px;
+  }
+
+  .spotlight-footer .cta-button--compact {
+    width: auto;
+    padding: 10px 16px;
   }
 
   .lightbox-nav {
