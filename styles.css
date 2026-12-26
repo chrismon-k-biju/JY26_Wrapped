@@ -2963,21 +2963,27 @@ body[data-active-slide="22"] .aurora-crimson {
 }
 
 /* ==========================================================================
-   Slide 20 — Grand 2026 Finale & Replay Confirmation Modal
+   Slide 23 — Grand 2026 Finale & Replay Confirmation Modal
    ========================================================================== */
 
+.slide-finale {
+  overflow-y: auto;
+}
+
 .finale-inner {
-  justify-content: space-between;
-  max-height: 740px;
+  justify-content: center;
+  gap: clamp(16px, 2.8vh, 28px);
+  max-height: none;
+  padding-top: clamp(4px, 1vh, 12px);
 }
 
 .finale-emblem {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 54px;
-  height: 54px;
-  padding: 9px;
+  width: 50px;
+  height: 50px;
+  padding: 8px;
   border-radius: 50%;
   border: 1px solid rgba(30, 215, 96, 0.42);
   background: radial-gradient(circle, rgba(30, 215, 96, 0.18), rgba(139, 92, 246, 0.1));
@@ -2996,14 +3002,14 @@ body[data-active-slide="22"] .aurora-crimson {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(16px, 2.6vh, 24px);
-  margin: auto 0;
+  gap: clamp(10px, 1.8vh, 18px);
+  margin: 0;
 }
 
 .finale-headline {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  font-size: clamp(2.2rem, 6.2vw, 4.6rem);
   line-height: 0.96;
   letter-spacing: -0.024em;
   color: var(--text-ivory);
@@ -3027,7 +3033,7 @@ body[data-active-slide="22"] .aurora-crimson {
 
 .finale-signoff {
   font-family: var(--font-sans);
-  font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+  font-size: clamp(1.02rem, 2vw, 1.26rem);
   font-weight: 700;
   letter-spacing: 0.04em;
   background: linear-gradient(90deg, #3ef282 0%, #fef08a 52%, #ff85c0 100%);
@@ -3036,12 +3042,36 @@ body[data-active-slide="22"] .aurora-crimson {
   color: transparent;
 }
 
+.event-blessing--finale {
+  margin-top: 4px;
+  padding: 13px 22px;
+  max-width: 36rem;
+  border-left: none;
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  border-radius: 18px;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 215, 96, 0.09) 0%,
+    rgba(250, 204, 21, 0.11) 50%,
+    rgba(255, 62, 157, 0.09) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.event-blessing--finale span {
+  color: #fef08a;
+  margin-top: 6px;
+}
+
 .finale-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding-bottom: clamp(4px, 2vh, 16px);
+  gap: 12px;
+  padding-bottom: clamp(4px, 1.6vh, 14px);
 }
 
 /* Frosted Glass Confirmation Modal */
