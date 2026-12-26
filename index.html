@@ -284,20 +284,32 @@
 
     <div class="chrome-bar">
       <span class="chrome-year" aria-hidden="true">JY AJCE · ’26</span>
-      <button
-        id="sound-pill"
-        class="sound-pill"
-        type="button"
-        aria-pressed="false"
-        aria-label="Toggle ambient music"
-      >
-        <span class="sound-bars" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-        <span class="sound-pill-label">Sound Off</span>
-      </button>
+      <div class="chrome-controls">
+        <button
+          id="story-play-pill"
+          class="story-play-pill is-running"
+          type="button"
+          aria-pressed="false"
+          aria-label="Pause auto-advancing story"
+        >
+          <span class="story-play-icon" aria-hidden="true"></span>
+          <span class="story-play-label">Playing</span>
+        </button>
+        <button
+          id="sound-pill"
+          class="sound-pill"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle ambient music"
+        >
+          <span class="sound-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="sound-pill-label">Sound Off</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1759,26 +1771,161 @@
               </blockquote>
             </div>
 
-            <!-- Single Photo Stage & Six Ministries Strip -->
-            <div class="spotlight-media reveal-item" style="--delay: 240ms">
+            <!-- Interactive 7-Photo Stage, Filmstrip & Six Ministries Strip -->
+            <div class="spotlight-media reveal-item" style="--delay: 240ms" data-gallery="anointing">
               <div class="media-halo media-halo--anointing" aria-hidden="true"></div>
 
-              <button
-                class="spotlight-photo photo-frame photo-frame--stage"
-                type="button"
-                data-lightbox-src="images/ma.webp"
-                data-lightbox-caption="Ministry Anointing 2026 — Fr. Pious Kochuparambil, Elder Dr. Sunnichan V George & newly anointed ministry members"
-                aria-label="View Ministry Anointing group photo in full screen"
-              >
-                <img
-                  src="images/ma.webp"
-                  alt="Fr. Pious Kochuparambil, newly anointed Elder Dr. Sunnichan V George, and newly anointed JY AJCE ministry members in front of the Amal Jyothi hedge"
-                  style="object-position: 50% 58%; object-fit: cover;"
-                  loading="eager"
-                  decoding="async"
-                />
-                <span class="photo-zoom-hint" aria-hidden="true">Tap to expand ↗</span>
-              </button>
+              <div class="gallery-stage-wrap">
+                <button
+                  class="stage-nav stage-nav--prev"
+                  type="button"
+                  data-gallery-prev
+                  aria-label="Previous Ministry Anointing photo"
+                >
+                  &#8249;
+                </button>
+
+                <button
+                  class="spotlight-photo photo-frame photo-frame--stage"
+                  type="button"
+                  data-gallery-stage
+                  data-lightbox-src="images/ma.webp"
+                  data-lightbox-caption="Ministry Anointing 2026 — Fr. Pious Kochuparambil, Elder Dr. Sunnichan V George & newly anointed ministry members"
+                  aria-label="View active Ministry Anointing photo in full screen"
+                >
+                  <img
+                    src="images/ma.webp"
+                    alt="Fr. Pious Kochuparambil, newly anointed Elder Dr. Sunnichan V George, and newly anointed JY AJCE ministry members in front of the Amal Jyothi hedge"
+                    style="object-position: 50% 58%; object-fit: cover;"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <span class="photo-zoom-hint" data-gallery-counter aria-hidden="true">1 / 7 · Expand ↗</span>
+                </button>
+
+                <button
+                  class="stage-nav stage-nav--next"
+                  type="button"
+                  data-gallery-next
+                  aria-label="Next Ministry Anointing photo"
+                >
+                  &#8250;
+                </button>
+              </div>
+
+              <div class="gallery-strip gallery-strip--filmstrip" role="tablist" aria-label="Ministry Anointing 2026 photos">
+                <button
+                  class="gallery-thumb is-selected"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-gallery-thumb
+                  data-src="images/ma.webp"
+                  data-pos="50% 58%"
+                  data-fit="cover"
+                  data-alt="Fr. Pious Kochuparambil, newly anointed Elder Dr. Sunnichan V George, and newly anointed JY AJCE ministry members in front of the Amal Jyothi hedge"
+                  data-caption="Ministry Anointing 2026 — Fr. Pious Kochuparambil, Elder Dr. Sunnichan V George & newly anointed ministry members"
+                >
+                  <img src="images/ma.webp" alt="" style="object-position: 50% 58%;" loading="eager" decoding="async" />
+                  <span class="thumb-index">01</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/ma2.webp"
+                  data-pos="50% 45%"
+                  data-fit="cover"
+                  data-alt="Newly anointed ministry team standing with Elder Dr. Sunnichan V George at AJCE"
+                  data-caption="Ministry Anointing 2026 — Newly anointed Hostel ministry members with Elder Dr. Sunnichan V George"
+                >
+                  <img src="images/ma2.webp" alt="" style="object-position: 50% 45%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">02</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/ma3.webp"
+                  data-pos="50% 45%"
+                  data-fit="cover"
+                  data-alt="Newly anointed Media ministry members with Elder Dr. Sunnichan V George"
+                  data-caption="Newly anointed Media ministry members with Elder Dr. Sunnichan V George"
+                >
+                  <img src="images/ma3.webp" alt="" style="object-position: 50% 45%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">03</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/ma4.webp"
+                  data-pos="50% 45%"
+                  data-fit="cover"
+                  data-alt="Newly anointed ministry team gathered with Elder Dr. Sunnichan V George in front of the campus hedge"
+                  data-caption="Newly anointed Intercession ministry members with Elder Dr. Sunnichan V George"
+                >
+                  <img src="images/ma4.webp" alt="" style="object-position: 50% 45%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">04</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/ma5.webp"
+                  data-pos="50% 45%"
+                  data-fit="cover"
+                  data-alt="Newly anointed ministry members smiling together with Elder Dr. Sunnichan V George"
+                  data-caption="Newly anointed Arts ministry members with Elder Dr. Sunnichan V George"
+                >
+                  <img src="images/ma5.webp" alt="" style="object-position: 50% 45%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">05</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/ma6.webp"
+                  data-pos="50% 45%"
+                  data-fit="cover"
+                  data-alt="Newly anointed ministry members standing alongside Elder Dr. Sunnichan V George"
+                  data-caption="Newly anointed Music ministry members with Elder Dr. Sunnichan V George"
+                >
+                  <img src="images/ma6.webp" alt="" style="object-position: 50% 45%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">06</span>
+                </button>
+
+                <button
+                  class="gallery-thumb"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-gallery-thumb
+                  data-src="images/ma7.webp"
+                  data-pos="50% 45%"
+                  data-fit="cover"
+                  data-alt="Newly anointed ministry team smiling together with Elder Dr. Sunnichan V George"
+                  data-caption="Newly anointed Prolife ministry members with Elder Dr. Sunnichan V George"
+                >
+                  <img src="images/ma7.webp" alt="" style="object-position: 50% 45%;" loading="lazy" decoding="async" />
+                  <span class="thumb-index">07</span>
+                </button>
+              </div>
 
               <div class="ministries-tags" aria-label="Six Ministries of Jesus Youth AJCE">
                 <span class="ministry-chip">Arts</span>

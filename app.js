@@ -114,7 +114,124 @@
 
   let currentSlideIndex = 0;
   let isLightboxOpen = false;
+  let isReplayModalOpen = false;
   document.body.dataset.activeSlide = "0";
+
+  /* ========================================================================
+     2a. Instagram Story–Style Auto-Advance & Live Progress Timer
+     ======================================================================== */
+  const storyPlayPill = document.getElementById("story-play-pill");
+  const storyPlayLabel = storyPlayPill ? storyPlayPill.querySelector(".story-play-label") : null;
+
+  let isStoryPausedByUser = prefersReducedMotion;
+  let isStoryHeld = false;
+  let storyElapsedMs = 0;
+  let storyLastFrameAt = window.performance.now();
+  let holdStartAt = 0;
+  let holdWasLongPress = false;
+
+  function getSlideDurationMs(slideIdx) {
+    const slideEl = slides[slideIdx];
+    if (!slideEl) return 8500;
+    // Short cover / intro / stat / album transition slides
+    if (slideIdx === 0 || slideIdx === 1 || slideIdx === 2 || slideIdx === 4) {
+      return 6500;
+    }
+    const thumbCount = slideEl.querySelectorAll("[data-gallery-thumb]").length;
+    if (thumbCount >= 6) return 12000;
+    if (thumbCount >= 2) return 10000;
+    return 8500;
+  }
+
+  function isStoryEffectivelyPaused() {
+    return (
+      isStoryPausedByUser ||
+      isStoryHeld ||
+      isLightboxOpen ||
+      isReplayModalOpen ||
+      document.hidden ||
+      currentSlideIndex >= slides.length - 1
+    );
+  }
+
+  function updateStoryPlayUI() {
+    if (!storyPlayPill) return;
+    const paused = isStoryPausedByUser;
+    storyPlayPill.classList.toggle("is-paused", paused);
+    storyPlayPill.classList.toggle("is-running", !paused);
+    storyPlayPill.setAttribute("aria-pressed", String(paused));
+    storyPlayPill.setAttribute(
+      "aria-label",
+      paused ? "Resume auto-advancing story" : "Pause auto-advancing story"
+    );
+    if (storyPlayLabel) {
+      storyPlayLabel.textContent = paused ? "Paused" : "Playing";
+    }
+  }
+
+  function setActiveSegmentProgress(ratio) {
+    const clamped = Math.max(0, Math.min(1, ratio));
+    const seg = progressSegments[currentSlideIndex];
+    if (!seg) return;
+    const fill = seg.querySelector(".progress-fill");
+    if (fill) {
+      fill.style.setProperty("--story-progress", clamped.toFixed(4));
+    }
+  }
+
+  function resetStoryTimer() {
+    storyElapsedMs = 0;
+    storyLastFrameAt = window.performance.now();
+    progressSegments.forEach((seg, idx) => {
+      const fill = seg.querySelector(".progress-fill");
+      if (!fill) return;
+      if (idx < currentSlideIndex) {
+        fill.style.setProperty("--story-progress", "1");
+      } else if (idx === currentSlideIndex) {
+        fill.style.setProperty(
+          "--story-progress",
+          currentSlideIndex >= slides.length - 1 || prefersReducedMotion ? "1" : "0"
+        );
+      } else {
+        fill.style.setProperty("--story-progress", "0");
+      }
+    });
+  }
+
+  if (storyPlayPill) {
+    storyPlayPill.addEventListener("click", () => {
+      isStoryPausedByUser = !isStoryPausedByUser;
+      storyLastFrameAt = window.performance.now();
+      updateStoryPlayUI();
+    });
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    storyLastFrameAt = window.performance.now();
+  });
+
+  function tickStoryProgress(now) {
+    const dt = Math.min(now - storyLastFrameAt, 250);
+    storyLastFrameAt = now;
+
+    if (!isStoryEffectivelyPaused()) {
+      const duration = getSlideDurationMs(currentSlideIndex);
+      storyElapsedMs += dt;
+      const ratio = storyElapsedMs / duration;
+      if (ratio >= 1) {
+        setActiveSegmentProgress(1);
+        goToSlide(currentSlideIndex + 1);
+      } else {
+        setActiveSegmentProgress(ratio);
+      }
+    }
+
+    window.requestAnimationFrame(tickStoryProgress);
+  }
+
+  updateStoryPlayUI();
+  resetStoryTimer();
+  window.requestAnimationFrame(tickStoryProgress);
 
   function animateCounters(slideEl) {
     if (!slideEl) return;
@@ -185,6 +302,8 @@
       seg.classList.toggle("is-active", idx === currentSlideIndex);
       seg.setAttribute("aria-selected", String(idx === currentSlideIndex));
     });
+
+    resetStoryTimer();
   }
 
   if (beginBtn) {
@@ -235,6 +354,7 @@
     let activeIdx = 0;
 
     function selectThumb(idx, shouldScroll) {
+      resetStoryTimer();
       activeIdx = (idx + thumbs.length) % thumbs.length;
       const thumb = thumbs[activeIdx];
       const src = thumb.getAttribute("data-src") || "";
@@ -407,7 +527,6 @@
   const replayTrigger = document.getElementById("replay-trigger");
   const replayConfirm = document.getElementById("replay-confirm");
   const replayCancel = document.getElementById("replay-cancel");
-  let isReplayModalOpen = false;
 
   function openReplayModal() {
     if (!replayModal) return;
@@ -466,6 +585,11 @@
       goToSlide(currentSlideIndex + 1);
     } else if (event.key === "ArrowLeft") {
       goToSlide(currentSlideIndex - 1);
+    } else if (event.key === " " && !event.target.closest("button, a, input, textarea, select")) {
+      event.preventDefault();
+      isStoryPausedByUser = !isStoryPausedByUser;
+      storyLastFrameAt = window.performance.now();
+      updateStoryPlayUI();
     }
   });
 
@@ -512,19 +636,42 @@
     { passive: true }
   );
 
-  // Spotify Wrapped / Stories-style left/right screen tap & click navigation
+  // Spotify Wrapped / Stories-style hold-to-pause & left/right screen tap navigation
   const storyDeck = document.getElementById("story-deck");
   if (storyDeck) {
+    const interactiveSelector =
+      "button, a, [role='button'], [role='tab'], .gallery-strip, .story-chrome, .confirm-modal, .lightbox, input, textarea, select";
+
+    storyDeck.addEventListener("pointerdown", (event) => {
+      if (isLightboxOpen || isReplayModalOpen) return;
+      if (event.target.closest(interactiveSelector)) return;
+      isStoryHeld = true;
+      holdStartAt = Date.now();
+      holdWasLongPress = false;
+    });
+
+    function releaseStoryHold() {
+      if (!isStoryHeld) return;
+      if (Date.now() - holdStartAt > 260) {
+        holdWasLongPress = true;
+      }
+      isStoryHeld = false;
+      storyLastFrameAt = window.performance.now();
+    }
+
+    window.addEventListener("pointerup", releaseStoryHold);
+    window.addEventListener("pointercancel", releaseStoryHold);
+
     storyDeck.addEventListener("click", (event) => {
       if (isLightboxOpen || isReplayModalOpen) return;
       if (Date.now() - lastTouchSwipeAt < 350) return;
+      if (holdWasLongPress) {
+        holdWasLongPress = false;
+        return;
+      }
 
       // Ignore clicks on interactive controls, photos, links, or text selections
-      if (
-        event.target.closest(
-          "button, a, [role='button'], [role='tab'], .gallery-strip, .story-chrome, .confirm-modal, .lightbox, input, textarea, select"
-        )
-      ) {
+      if (event.target.closest(interactiveSelector)) {
         return;
       }
 
