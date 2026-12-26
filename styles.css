@@ -1070,7 +1070,35 @@ body[data-active-slide="13"] .aurora-crimson {
 }
 
 /* Slide 12 — Impulse '26: Midnight Sky-Cyan, Aurora Mint & Warm Glow Peach */
+/* Slide 15 — Ministry Anointing: Anointing Gold, Electric Orchid & Warm Ivory */
 body[data-active-slide="14"] .aurora-gold {
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.46) 0%,
+    rgba(253, 230, 138, 0.2) 48%,
+    transparent 74%
+  );
+}
+
+body[data-active-slide="14"] .aurora-ember {
+  background: radial-gradient(
+    circle,
+    rgba(168, 85, 247, 0.44) 0%,
+    rgba(217, 70, 239, 0.16) 50%,
+    transparent 74%
+  );
+}
+
+body[data-active-slide="14"] .aurora-crimson {
+  background: radial-gradient(
+    circle,
+    rgba(217, 119, 6, 0.42) 0%,
+    rgba(139, 92, 246, 0.2) 52%,
+    transparent 74%
+  );
+}
+
+body[data-active-slide="15"] .aurora-gold {
   background: radial-gradient(
     circle,
     rgba(14, 165, 233, 0.46) 0%,
@@ -1079,7 +1107,7 @@ body[data-active-slide="14"] .aurora-gold {
   );
 }
 
-body[data-active-slide="14"] .aurora-ember {
+body[data-active-slide="15"] .aurora-ember {
   background: radial-gradient(
     circle,
     rgba(253, 186, 116, 0.36) 0%,
@@ -1088,7 +1116,7 @@ body[data-active-slide="14"] .aurora-ember {
   );
 }
 
-body[data-active-slide="14"] .aurora-crimson {
+body[data-active-slide="15"] .aurora-crimson {
   background: radial-gradient(
     circle,
     rgba(30, 58, 138, 0.56) 0%,
@@ -1098,7 +1126,7 @@ body[data-active-slide="14"] .aurora-crimson {
 }
 
 /* Slide 13 — Visit to Assissi Baby Sadanam: Christmas Berry-Red, Pine-Emerald & Starlight-Gold */
-body[data-active-slide="15"] .aurora-gold {
+body[data-active-slide="16"] .aurora-gold {
   background: radial-gradient(
     circle,
     rgba(244, 63, 94, 0.44) 0%,
@@ -1107,7 +1135,7 @@ body[data-active-slide="15"] .aurora-gold {
   );
 }
 
-body[data-active-slide="15"] .aurora-ember {
+body[data-active-slide="16"] .aurora-ember {
   background: radial-gradient(
     circle,
     rgba(250, 204, 21, 0.34) 0%,
@@ -1116,7 +1144,7 @@ body[data-active-slide="15"] .aurora-ember {
   );
 }
 
-body[data-active-slide="15"] .aurora-crimson {
+body[data-active-slide="16"] .aurora-crimson {
   background: radial-gradient(
     circle,
     rgba(16, 185, 129, 0.44) 0%,
@@ -1126,7 +1154,7 @@ body[data-active-slide="15"] .aurora-crimson {
 }
 
 /* Slide 14 — Feast of the Immaculate Conception: Marian Celestial Blue, Pearl White & Candlelight Gold */
-body[data-active-slide="16"] .aurora-gold {
+body[data-active-slide="17"] .aurora-gold {
   background: radial-gradient(
     circle,
     rgba(59, 130, 246, 0.48) 0%,
@@ -1135,7 +1163,7 @@ body[data-active-slide="16"] .aurora-gold {
   );
 }
 
-body[data-active-slide="16"] .aurora-ember {
+body[data-active-slide="17"] .aurora-ember {
   background: radial-gradient(
     circle,
     rgba(251, 191, 36, 0.36) 0%,
@@ -1144,7 +1172,7 @@ body[data-active-slide="16"] .aurora-ember {
   );
 }
 
-body[data-active-slide="16"] .aurora-crimson {
+body[data-active-slide="17"] .aurora-crimson {
   background: radial-gradient(
     circle,
     rgba(99, 102, 241, 0.44) 0%,
@@ -1153,8 +1181,36 @@ body[data-active-slide="16"] .aurora-crimson {
   );
 }
 
-/* Slide 18 — Visit to the Tomb of Ajna George: Soft Rose-Gold, Eucharistic Amber & Twilight Lavender */
-body[data-active-slide="17"] .aurora-gold {
+/* Slide 19 — Baby Shower of Mother Mary: Winter Sky-Blue, Warm Candle-Gold & Festive Berry-Pink */
+body[data-active-slide="18"] .aurora-gold {
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.46) 0%,
+    rgba(125, 211, 252, 0.2) 48%,
+    transparent 74%
+  );
+}
+
+body[data-active-slide="18"] .aurora-ember {
+  background: radial-gradient(
+    circle,
+    rgba(250, 204, 21, 0.38) 0%,
+    rgba(244, 114, 182, 0.18) 50%,
+    transparent 74%
+  );
+}
+
+body[data-active-slide="18"] .aurora-crimson {
+  background: radial-gradient(
+    circle,
+    rgba(244, 114, 182, 0.44) 0%,
+    rgba(56, 189, 248, 0.18) 52%,
+    transparent 74%
+  );
+}
+
+/* Slide 20 — Visit to the Tomb of Ajna George: Soft Rose-Gold, Eucharistic Amber & Twilight Lavender */
+body[data-active-slide="19"] .aurora-gold {
   background: radial-gradient(
     circle,
     rgba(244, 114, 182, 0.42) 0%,
@@ -1163,7 +1219,7 @@ body[data-active-slide="17"] .aurora-gold {
   );
 }
 
-body[data-active-slide="17"] .aurora-ember {
+body[data-active-slide="19"] .aurora-ember {
   background: radial-gradient(
     circle,
     rgba(251, 191, 36, 0.34) 0%,
@@ -1172,7 +1228,7 @@ body[data-active-slide="17"] .aurora-ember {
   );
 }
 
-body[data-active-slide="17"] .aurora-crimson {
+body[data-active-slide="19"] .aurora-crimson {
   background: radial-gradient(
     circle,
     rgba(192, 132, 252, 0.44) 0%,
@@ -1181,8 +1237,8 @@ body[data-active-slide="17"] .aurora-crimson {
   );
 }
 
-/* Slide 19 — Christmas Season: Bethlehem Starlight Gold, Holly Crimson & Evergreen */
-body[data-active-slide="18"] .aurora-gold {
+/* Slide 21 — Christmas Season: Bethlehem Starlight Gold, Holly Crimson & Evergreen */
+body[data-active-slide="20"] .aurora-gold {
   background: radial-gradient(
     circle,
     rgba(250, 204, 21, 0.46) 0%,
@@ -1191,7 +1247,7 @@ body[data-active-slide="18"] .aurora-gold {
   );
 }
 
-body[data-active-slide="18"] .aurora-ember {
+body[data-active-slide="20"] .aurora-ember {
   background: radial-gradient(
     circle,
     rgba(225, 29, 72, 0.42) 0%,
@@ -1200,7 +1256,7 @@ body[data-active-slide="18"] .aurora-ember {
   );
 }
 
-body[data-active-slide="18"] .aurora-crimson {
+body[data-active-slide="20"] .aurora-crimson {
   background: radial-gradient(
     circle,
     rgba(5, 150, 105, 0.46) 0%,
@@ -1209,8 +1265,36 @@ body[data-active-slide="18"] .aurora-crimson {
   );
 }
 
-/* Slide 20 — Grand 2026 Finale: Full-Circle Spotify Wrapped Celebration */
-body[data-active-slide="19"] .aurora-gold {
+/* Slide 22 — Wednesday Gatherings: Warm Honey-Gold, Fresh Mint-Teal & Soft Coral */
+body[data-active-slide="21"] .aurora-gold {
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.46) 0%,
+    rgba(251, 191, 36, 0.2) 48%,
+    transparent 74%
+  );
+}
+
+body[data-active-slide="21"] .aurora-ember {
+  background: radial-gradient(
+    circle,
+    rgba(251, 113, 133, 0.36) 0%,
+    rgba(245, 158, 11, 0.16) 50%,
+    transparent 74%
+  );
+}
+
+body[data-active-slide="21"] .aurora-crimson {
+  background: radial-gradient(
+    circle,
+    rgba(16, 185, 129, 0.44) 0%,
+    rgba(20, 184, 166, 0.18) 52%,
+    transparent 74%
+  );
+}
+
+/* Slide 23 — Grand 2026 Finale: Full-Circle Spotify Wrapped Celebration */
+body[data-active-slide="22"] .aurora-gold {
   background: radial-gradient(
     circle,
     rgba(30, 215, 96, 0.46) 0%,
@@ -1219,7 +1303,7 @@ body[data-active-slide="19"] .aurora-gold {
   );
 }
 
-body[data-active-slide="19"] .aurora-ember {
+body[data-active-slide="22"] .aurora-ember {
   background: radial-gradient(
     circle,
     rgba(255, 62, 157, 0.48) 0%,
@@ -1228,7 +1312,7 @@ body[data-active-slide="19"] .aurora-ember {
   );
 }
 
-body[data-active-slide="19"] .aurora-crimson {
+body[data-active-slide="22"] .aurora-crimson {
   background: radial-gradient(
     circle,
     rgba(139, 92, 246, 0.5) 0%,
@@ -1375,6 +1459,13 @@ body[data-active-slide="19"] .aurora-crimson {
   box-shadow: 0 0 24px rgba(16, 185, 129, 0.22);
 }
 
+.event-pill--anointing {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(253, 230, 138, 0.48);
+  color: #fde68a;
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.24);
+}
+
 .event-pill--impulse {
   background: rgba(14, 165, 233, 0.16);
   border: 1px solid rgba(56, 189, 248, 0.48);
@@ -1396,6 +1487,13 @@ body[data-active-slide="19"] .aurora-crimson {
   box-shadow: 0 0 24px rgba(59, 130, 246, 0.26);
 }
 
+.event-pill--babyshower {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.48);
+  color: #e0f2fe;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.24);
+}
+
 .event-pill--memorial {
   background: rgba(244, 114, 182, 0.16);
   border: 1px solid rgba(251, 191, 36, 0.44);
@@ -1408,6 +1506,13 @@ body[data-active-slide="19"] .aurora-crimson {
   border: 1px solid rgba(250, 204, 21, 0.5);
   color: #fef08a;
   box-shadow: 0 0 24px rgba(250, 204, 21, 0.24);
+}
+
+.event-pill--wednesday {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.24);
 }
 
 .spotlight-headline {
@@ -1488,6 +1593,13 @@ body[data-active-slide="19"] .aurora-crimson {
   color: transparent;
 }
 
+.spotlight-headline--anointing em {
+  background: linear-gradient(120deg, #fde68a 0%, #f59e0b 48%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .spotlight-headline--impulse em {
   background: linear-gradient(120deg, #38bdf8 0%, #5eead4 52%, #fdba74 100%);
   -webkit-background-clip: text;
@@ -1509,6 +1621,13 @@ body[data-active-slide="19"] .aurora-crimson {
   color: transparent;
 }
 
+.spotlight-headline--babyshower em {
+  background: linear-gradient(120deg, #7dd3fc 0%, #fde047 52%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .spotlight-headline--memorial em {
   background: linear-gradient(120deg, #fbcfe8 0%, #f472b6 48%, #fde68a 100%);
   -webkit-background-clip: text;
@@ -1518,6 +1637,13 @@ body[data-active-slide="19"] .aurora-crimson {
 
 .spotlight-headline--christmas em {
   background: linear-gradient(120deg, #fef08a 0%, #facc15 44%, #fb7185 82%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.spotlight-headline--wednesday em {
+  background: linear-gradient(120deg, #fde68a 0%, #f59e0b 48%, #34d399 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1704,6 +1830,57 @@ body[data-active-slide="19"] .aurora-crimson {
   transform: translate(2px, -2px);
 }
 
+/* Instagram Share Pill */
+.instagram-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 114, 182, 0.44);
+  background: linear-gradient(135deg, rgba(221, 42, 123, 0.2), rgba(245, 133, 41, 0.14));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff5f8;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3), 0 0 22px rgba(221, 42, 123, 0.18);
+  transition:
+    transform 260ms var(--ease-editorial),
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 260ms ease;
+}
+
+.instagram-pill:hover {
+  transform: translateY(-2px);
+  border-color: #fbcfe8;
+  background: linear-gradient(135deg, rgba(221, 42, 123, 0.34), rgba(245, 133, 41, 0.24));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4), 0 0 30px rgba(221, 42, 123, 0.32);
+}
+
+.instagram-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(221, 42, 123, 0.5);
+}
+
+.instagram-badge svg {
+  display: block;
+}
+
+.instagram-pill:hover .external-link-arrow {
+  transform: translate(2px, -2px);
+}
+
 .celebrants-card--pilgrimage {
   border-left-color: #38bdf8;
   background: linear-gradient(
@@ -1827,6 +2004,10 @@ body[data-active-slide="19"] .aurora-crimson {
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.44), rgba(79, 70, 229, 0.42), rgba(253, 230, 138, 0.3));
 }
 
+.media-halo--anointing {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.46), rgba(168, 85, 247, 0.38), rgba(253, 230, 138, 0.3));
+}
+
 .media-halo--impulse {
   background: linear-gradient(135deg, rgba(14, 165, 233, 0.48), rgba(52, 211, 153, 0.38), rgba(253, 186, 116, 0.32));
 }
@@ -1839,12 +2020,20 @@ body[data-active-slide="19"] .aurora-crimson {
   background: linear-gradient(135deg, rgba(59, 130, 246, 0.48), rgba(224, 231, 255, 0.28), rgba(251, 191, 36, 0.34));
 }
 
+.media-halo--babyshower {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.46), rgba(250, 204, 21, 0.34), rgba(244, 114, 182, 0.36));
+}
+
 .media-halo--memorial {
   background: linear-gradient(135deg, rgba(244, 114, 182, 0.44), rgba(251, 191, 36, 0.34), rgba(192, 132, 252, 0.38));
 }
 
 .media-halo--christmas {
   background: linear-gradient(135deg, rgba(250, 204, 21, 0.46), rgba(225, 29, 72, 0.38), rgba(5, 150, 105, 0.36));
+}
+
+.media-halo--wednesday {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.46), rgba(16, 185, 129, 0.36), rgba(251, 113, 133, 0.32));
 }
 
 .photo-frame {
@@ -1960,6 +2149,11 @@ body[data-active-slide="19"] .aurora-crimson {
   border-color: rgba(110, 231, 183, 0.8);
 }
 
+.slide-spotlight--anointing .photo-frame:hover .photo-zoom-hint {
+  background: rgba(245, 158, 11, 0.32);
+  border-color: rgba(253, 230, 138, 0.82);
+}
+
 .slide-spotlight--impulse .photo-frame:hover .photo-zoom-hint {
   background: rgba(14, 165, 233, 0.34);
   border-color: rgba(125, 211, 252, 0.82);
@@ -1975,6 +2169,11 @@ body[data-active-slide="19"] .aurora-crimson {
   border-color: rgba(251, 191, 36, 0.8);
 }
 
+.slide-spotlight--babyshower .photo-frame:hover .photo-zoom-hint {
+  background: rgba(56, 189, 248, 0.32);
+  border-color: rgba(250, 204, 21, 0.8);
+}
+
 .slide-spotlight--memorial .photo-frame:hover .photo-zoom-hint {
   background: rgba(244, 114, 182, 0.32);
   border-color: rgba(253, 230, 138, 0.8);
@@ -1983,6 +2182,11 @@ body[data-active-slide="19"] .aurora-crimson {
 .slide-spotlight--christmas .photo-frame:hover .photo-zoom-hint {
   background: rgba(250, 204, 21, 0.28);
   border-color: rgba(254, 240, 138, 0.82);
+}
+
+.slide-spotlight--wednesday .photo-frame:hover .photo-zoom-hint {
+  background: rgba(245, 158, 11, 0.3);
+  border-color: rgba(253, 230, 138, 0.82);
 }
 
 /* Farewell hero framing (natural 4:3 keeping people + balloons centered) */
@@ -2009,6 +2213,11 @@ body[data-active-slide="19"] .aurora-crimson {
 
 .gallery-strip--4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gallery-strip--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -2228,21 +2437,19 @@ body[data-active-slide="19"] .aurora-crimson {
 .wrapped-stats {
   position: relative;
   z-index: 1;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .stat-pill {
-  flex: 0 1 190px;
-  min-width: 148px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 12px 14px;
+  padding: 12px 10px;
   border-radius: 16px;
   border: 1px solid rgba(192, 132, 252, 0.24);
   background: linear-gradient(
@@ -2372,6 +2579,49 @@ body[data-active-slide="19"] .aurora-crimson {
 }
 
 .event-blessing--elder span {
+  color: #fde68a;
+}
+
+/* Slide 15 — Ministry Anointing stage, 6-ministries strip & Corinthians quote */
+.slide-spotlight--anointing .photo-frame--stage {
+  aspect-ratio: 4 / 3;
+  max-height: 45vh;
+}
+
+.ministries-tags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ministry-chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.28);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(168, 85, 247, 0.12));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fef3c7;
+}
+
+.event-blessing--anointing {
+  border-left-color: #f59e0b;
+  background: linear-gradient(
+    95deg,
+    rgba(245, 158, 11, 0.15) 0%,
+    rgba(168, 85, 247, 0.09) 58%,
+    rgba(253, 230, 138, 0.08) 100%
+  );
+}
+
+.event-blessing--anointing span {
   color: #fde68a;
 }
 
@@ -2553,6 +2803,41 @@ body[data-active-slide="19"] .aurora-crimson {
   color: #fde68a;
 }
 
+/* Slide 19 — Baby Shower of Mother Mary stage, winter-sky & berry-gold ring & Colossians quote */
+.slide-spotlight--babyshower .photo-frame--stage {
+  aspect-ratio: 4 / 3;
+  max-height: 44vh;
+  background: radial-gradient(circle at center, rgba(16, 26, 40, 0.94), rgba(8, 10, 18, 0.98));
+}
+
+.slide-spotlight--babyshower .spotlight-media {
+  gap: 10px;
+}
+
+.slide-spotlight--babyshower .gallery-thumb.is-selected {
+  border-color: #7dd3fc;
+  box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.56), 0 8px 22px rgba(244, 114, 182, 0.3);
+}
+
+.slide-spotlight--babyshower .gallery-thumb.is-selected .thumb-index {
+  background: linear-gradient(135deg, #38bdf8, #facc15);
+  color: #08121d;
+}
+
+.event-blessing--babyshower {
+  border-left-color: #38bdf8;
+  background: linear-gradient(
+    95deg,
+    rgba(56, 189, 248, 0.14) 0%,
+    rgba(250, 204, 21, 0.08) 56%,
+    rgba(244, 114, 182, 0.1) 100%
+  );
+}
+
+.event-blessing--babyshower span {
+  color: #fde047;
+}
+
 /* Slide 18 — Visit to Tomb of Ajna George uncropped collage & rose-gold quote */
 .photo-frame--collage {
   aspect-ratio: 16 / 10;
@@ -2615,6 +2900,66 @@ body[data-active-slide="19"] .aurora-crimson {
 
 .event-blessing--christmas span {
   color: #fef08a;
+}
+
+/* Slide 21 — Wednesday Gatherings stats, 5-photo stage & honey-mint quote */
+.wednesday-stats {
+  width: 100%;
+  max-width: 31rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-pill--wednesday {
+  border-color: rgba(251, 191, 36, 0.28);
+  background: linear-gradient(
+    145deg,
+    rgba(245, 158, 11, 0.14) 0%,
+    rgba(16, 185, 129, 0.09) 100%
+  );
+  padding: 10px 12px;
+}
+
+.stat-pill--wednesday .stat-value {
+  background: linear-gradient(120deg, #fef08a 0%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slide-spotlight--wednesday .photo-frame--stage {
+  aspect-ratio: 4 / 3;
+  max-height: 44vh;
+  background: radial-gradient(circle at center, rgba(30, 24, 16, 0.94), rgba(10, 9, 14, 0.98));
+}
+
+.slide-spotlight--wednesday .spotlight-media {
+  gap: 10px;
+}
+
+.slide-spotlight--wednesday .gallery-thumb.is-selected {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.56), 0 8px 22px rgba(245, 158, 11, 0.3);
+}
+
+.slide-spotlight--wednesday .gallery-thumb.is-selected .thumb-index {
+  background: linear-gradient(135deg, #f59e0b, #34d399);
+  color: #0b110d;
+}
+
+.event-blessing--wednesday {
+  border-left-color: #fbbf24;
+  background: linear-gradient(
+    95deg,
+    rgba(245, 158, 11, 0.14) 0%,
+    rgba(16, 185, 129, 0.09) 56%,
+    rgba(251, 113, 133, 0.07) 100%
+  );
+}
+
+.event-blessing--wednesday span {
+  color: #fde68a;
 }
 
 /* ==========================================================================
@@ -3506,7 +3851,9 @@ body.is-loaded .slide.is-active .reveal-item {
   .slide-spotlight--impulse .photo-frame--stage,
   .slide-spotlight--sadanam .photo-frame--stage,
   .slide-spotlight--marian .photo-frame--stage,
-  .slide-spotlight--christmas .photo-frame--stage {
+  .slide-spotlight--babyshower .photo-frame--stage,
+  .slide-spotlight--christmas .photo-frame--stage,
+  .slide-spotlight--wednesday .photo-frame--stage {
     max-height: 36vh;
   }
 
@@ -3556,10 +3903,22 @@ body.is-loaded .slide.is-active .reveal-item {
     white-space: nowrap;
   }
 
+  .wrapped-stats {
+    gap: 7px;
+  }
+
   .stat-pill {
-    flex: 1 1 120px;
-    min-width: 118px;
-    padding: 10px 8px;
+    min-width: 0;
+    padding: 9px 6px;
+  }
+
+  .wrapped-stats .stat-value {
+    font-size: clamp(1.15rem, 4.6vw, 1.45rem);
+  }
+
+  .wrapped-stats .stat-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
   }
 
   .celebrants-card {
